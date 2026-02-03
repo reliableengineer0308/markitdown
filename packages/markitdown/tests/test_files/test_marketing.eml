@@ -1,0 +1,1747 @@
+Delivered-To: emailto@gmail.com
+Received: by 2002:a05:6a11:8588:b0:690:1c93:f096 with SMTP id ci8csp722658pxc;
+        Thu, 22 Jan 2026 11:42:46 -0800 (PST)
+X-Received: by 2002:a05:6a21:6d95:b0:341:fcbf:90b9 with SMTP id adf61e73a8af0-38e6f7d6bf6mr473608637.4.1769110966142;
+        Thu, 22 Jan 2026 11:42:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1769110966; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Ceb3Eo+mSTih8CMyTv6gGI1dSDsWsh61WKBPMrdCfDIUN0RbQcBAe1s8CUSpGXQ/cs
+         aWj8YHRSoTjINZlhQ/DIiwwoHfqUK2K0e6eRLBDO66HbbpgnmCEAZDyMwKArN1Cb8r53
+         M3tfuB3ged/1K92WKwgyOc0X4t/3IEPorf9e+Sj/dm2M3fpThgJ1mN2K6FcY5Hkl9PBC
+         Nnp6/jkZLun7ye84UMSeKp3uoDQ7zSTuqPKfmZh4aFER5ZtwbWVIPDFNgK29E69upiSg
+         Bu1VageKaA2eNpz32zG3EMU3CVsLI25PxKuNt75O3GRYVaOQsuwG+mhjWJIOWV//LZMV
+         Borw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:mime-version:from:date
+         :content-transfer-encoding:dkim-signature:dkim-signature;
+        bh=ZyWi6/uM9QCIPmd0e+8c5pVM9fp2bFKFWGIlzOpgw2E=;
+        fh=TQUBwuOeJQOH+Vx0MgF9CYSrgtkX6fJNyX/7efn09hA=;
+        b=WKd5BzKecb8FEiJTobhrOWoW/1VUACzPaDnRfz3tgXwAoKzJPls8KF7SnVY1B762jZ
+         nJHkocwdQ1s9RPYo5jwQGpx27C2nDoEz2ifJt6Gar8g/t9cnhFSw0po1274EsVm/+zDC
+         3zWrq1DYXaaYFH/MbIXwciEIvuRAboO7I+GsCH8vJljwyrViYayR2BSHjfkTK1wj//Ga
+         26Owz7jn0Qbov9FG37gmpsLkBZc+Bk1RnJMmurHpFMawfHKQUoixYV+RNCHVYtnvRaXR
+         xd3B7Usd0kIXPXx8nQcmN1Ro9kQijOd6EWaFdDLqtEJstA21btW1OVdNzb5rsNm8iuQ5
+         bkcw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@zoom.us header.s=sg header.b=RWpwpdHp;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=I1KbkKwN;
+       spf=pass (google.com: domain of bounces-emailto=gmail.com@bounce-sg.zoom.us designates 149.72.249.102 as permitted sender) smtp.mailfrom="bounces-emailto=gmail.com@bounce-sg.zoom.us";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=zoom.us
+Return-Path: <bounces-emailto=gmail.com@bounce-sg.zoom.us>
+Received: from o6.sg.zoom.us (o6.sg.zoom.us. [149.72.249.102])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-c635a41d1d5si356722a12.236.2026.01.22.11.42.45
+        for <emailto@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 22 Jan 2026 11:42:46 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces-emailto=gmail.com@bounce-sg.zoom.us designates 149.72.249.102 as permitted sender) client-ip=149.72.249.102;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@zoom.us header.s=sg header.b=RWpwpdHp;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=I1KbkKwN;
+       spf=pass (google.com: domain of bounces-emailto=gmail.com@bounce-sg.zoom.us designates 149.72.249.102 as permitted sender) smtp.mailfrom="bounces-emailto=gmail.com@bounce-sg.zoom.us";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=zoom.us
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zoom.us;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:feedback-id:from:subject:to;
+	s=sg; bh=ZyWi6/uM9QCIPmd0e+8c5pVM9fp2bFKFWGIlzOpgw2E=;
+	b=RWpwpdHpIMpqj3IRoWLy6NUiEf001q2Pofc2fEpx64Gev4ft7UXJtjqEfF2vzY4kWpSc
+	FB0P5qR2IIVQ4+nNuMOR4BUPboih65LOjRHQlhQtgt41c2sig2PY5O/FiM3w2+xDDQMNVB
+	Bjf/0JhZFBdjyFUu8KbYlVAsoFFvPHXub36bj5AHe6AybtlBULDRhxIwI+KQv8wdo3/QAz
+	NnAxH91C4r5xiYQ3a3FRJ2sc9ixNZTMEo5RTvIYklCIcMXE225SqGDqmR+uZkIuMYLt0TH
+	10jVu9WJsr0zujqchMSJfGyi1JZ5xacvHrFLSyo5VEvcBllX9ax3N/pBDcjdYzHQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; bh=ZyWi6/uM9QCIPmd0e+8c5pVM9fp2bFKFWGIlzOpgw2E=;
+	b=I1KbkKwNWDoM0XBeexDVnzp0XukAbguyp/WniRwTLsYPStEQCOridptvb/hOdnPQQKOS
+	Gc4tG2gH8LPPVeS02aejWwdYO2KsdUuG5oE3IotsbmClvU22LbLmcI7+GQSWg/wSd1Gkcu
+	X8HnOcwUD54wkORp2bI9CYsAH/E0Z4eYQ=
+Received: by recvd-b5bffcfff-h9dm9 with SMTP id recvd-b5bffcfff-h9dm9-1-69727DB4-5F
+	2026-01-22 19:42:44.731870469 +0000 UTC m=+3101476.529025240
+Received: from MTU1NzAzODg (unknown)
+	by geopod-ismtpd-48 (SG) with HTTP
+	id mPpzcmGLS9Kiw585AkjODw
+	Thu, 22 Jan 2026 19:42:44.670 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Thu, 22 Jan 2026 19:42:44 +0000 (UTC)
+From: Zoom <billing@zoom.us>
+Mime-Version: 1.0
+Message-ID: <mPpzcmGLS9Kiw585AkjODw@geopod-ismtpd-48>
+Subject: Start using AI Companion today
+To: emailto@gmail.com
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html charset=3DUTF-8"=
+ />
+    <!--[if !mso]><!-->
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+    <!--<![endif]-->
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0" />
+    <meta content=3D"telephone=3Dno" name=3D"format-detection">
+    <link rel=3D"icon" type=3D"image/x-icon" href=3D"https://click.zoom.us/=
+zm-favicon">
+    <title>Zoom</title>
+    <style type=3D"text/css">
+        html {
+            width: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            -webkit-text-size-adjust: none;
+            -ms-text-size-adjust: none;
+        }
+
+        img {
+            border: 0;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        .ReadMsgBody {
+            width: 100%;
+        }
+
+        .ExternalClass {
+            width: 100%;
+        }
+
+        .ExternalClass,
+        .ExternalClass p,
+        .ExternalClass span,
+        .ExternalClass font,
+        .ExternalClass td,
+        .ExternalClass div {
+            line-height: 100%;
+        }
+
+        .MsoNormal {
+            font-family: Arial, sans-serif !important;
+        }
+
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        #MessageViewBody a {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        u #footerlinks a {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        .dir-left {
+            direction: ltr !important;
+        }
+
+        .dir-right {
+            direction: rtl !important;
+        }
+
+        .d-inline{
+            display: inline-block !important;
+        }
+
+        .border-radius{
+            border-radius: 20px !important;
+        }
+
+        .border-radius-small{
+            border-radius: 10px !important;
+        }
+
+        .border-radius-cta{
+            border-radius: 100px !important;
+        }
+
+        .border-radius-top{
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        .border-radius-bottom{
+            border-radius: 0 0 20px 20px !important;
+        }
+
+        .border-radius-top-right{
+            border-radius: 0 20px 0 0 !important;
+        }
+
+        .desktop-only{
+            display: block !important;
+            font-size: inherit !important;
+            line-height: inherit !important;
+            height: auto !important;
+        }
+
+        .mobile-only{
+            display: none !important;
+            height: 0px !important;
+        }
+
+        @media screen and (max-width:650px) {
+            .content-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 100% !important;
+                padding-left: 30px !important;
+                padding-right: 30px !important;
+                box-sizing: border-box
+            }
+
+            .text-center{
+                text-align: center !important;
+            }
+
+            .full-width-image {
+                width: 100% !important
+            }
+
+            .mob-100 {
+                width: 100% !important;
+                min-width: 100% !important
+            }
+
+            .mob-50 {
+                width: 50% !important;
+                min-width: 50% !important
+            }
+
+            .mob-block {
+                display: block !important
+            }
+
+            .mob-cell {
+                display: table-cell !important
+            }
+
+            .mob-inline {
+                display: inline-block !important
+            }
+
+            .mob-table {
+                width: 100% !important;
+                display: table !important
+            }
+
+            .mob-hide {
+                display: none !important
+            }
+
+            .mob-left {
+                text-align: left !important
+            }
+
+            .mob-center {
+                text-align: center !important
+            }
+
+            .mob-right {
+                text-align: right !important
+            }
+
+            .mx-auto {
+                margin: 0 auto !important
+            }
+
+            .mw-auto{
+                max-width: 10000px !important;
+            }
+
+            .mob-content-pad {
+                padding: 40px !important
+            }
+
+            .m-0{
+                margin: 0 !important;
+            }
+
+            .p-0 {
+                padding: 0 !important
+            }
+
+            .px-0 {
+                padding-left: 0 !important;
+                padding-right: 0 !important
+            }
+
+            .px-10 {
+                padding-left: 10px !important;
+                padding-right: 10px !important
+            }
+
+            .px-20 {
+                padding-left: 20px !important;
+                padding-right: 20px !important
+            }
+
+            .px-15 {
+                padding-left: 15px !important;
+                padding-right: 15px !important
+            }
+
+            .px-25 {
+                padding-left: 25px !important;
+                padding-right: 25px !important
+            }
+
+            .px-30 {
+                padding-left: 30px !important;
+                padding-right: 30px !important
+            }
+
+            .px-40 {
+                padding-left: 40px !important;
+                padding-right: 40px !important
+            }
+
+            .pt-0 {
+                padding-top: 0 !important
+            }
+
+            .pt-2 {
+                padding-top: 2px !important
+            }
+
+            .pt-10 {
+                padding-top: 10px !important
+            }
+
+            .pt-15 {
+                padding-top: 15px !important
+            }
+
+            .pt-20 {
+                padding-top: 20px !important
+            }
+
+            .pt-25 {
+                padding-top: 25px !important
+            }
+
+            .pt-30 {
+                padding-top: 30px !important
+            }
+
+            .pt-35 {
+                padding-top: 35px !important
+            }
+
+            .pt-40 {
+                padding-top: 40px !important
+            }
+
+            .py-0 {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important
+            }
+
+            .py-5 {
+                padding-top: 5px !important;
+                padding-bottom: 5px !important
+            }
+
+            .py-10 {
+                padding-top: 10px !important;
+                padding-bottom: 10px !important
+            }
+
+            .py-20 {
+                padding-top: 20px !important;
+                padding-bottom: 20px !important
+            }
+
+            .py-30 {
+                padding-top: 30px !important;
+                padding-bottom: 30px !important
+            }
+
+            .py-40 {
+                padding-top: 40px !important;
+                padding-bottom: 40px !important
+            }
+
+            .pb-0 {
+                padding-bottom: 0 !important
+            }
+
+            .pb-10 {
+                padding-bottom: 10px !important
+            }
+
+            .pb-20 {
+                padding-bottom: 20px !important
+            }
+
+            .pb-30 {
+                padding-bottom: 30px !important
+            }
+
+            .pb-40 {
+                padding-bottom: 40px !important
+            }
+
+            .pl-10{
+                padding-left: 10px !important;
+            }
+
+            .pl-20{
+                padding-left: 20px !important;
+            }
+
+            .pl-30{
+                padding-left: 30px !important;
+            }
+
+            .pl-40{
+                padding-left: 40px !important;
+            }
+
+            .pr-0{
+                padding-right: 0px !important;
+            }
+
+            .pr-10{
+                padding-right: 10px !important;
+            }
+
+            .pr-20{
+                padding-right: 20px !important;
+            }
+
+            .pr-30{
+                padding-right: 30px !important;
+            }
+
+            .pr-40{
+                padding-right: 40px !important;
+            }
+
+            ul {
+                list-style-position: inside;
+            }
+
+            table{
+                border-collapse: separate !important;
+            }
+
+            .auto-height{
+                height: auto !important;
+                max-height: 1000px !important;
+            }
+
+            .bg-none{
+                background: none !important;
+            }
+
+            .mob-title{
+                font-size: 26px !important;
+                line-height: 32px !important;
+            }
+
+            .mob-reset-height{
+                font-size: 25px !important;
+                line-height: 25px !important;
+                height: 25px !important;
+            }
+
+            .release-width{
+                width: auto !important;
+                max-width: auto !important;
+                min-width: auto !important;
+            }
+
+            .bg-pos{
+                background-size: cover;
+                background-repeat: no-repeat;
+            }
+
+            .banner-image{
+                display: none !important;
+            }
+
+            .banner-image-wrap{
+                height: 55px;
+                border-radius: 20px;
+                background-image: url('https://click.zoom.us/zoom-header-ba=
+nner');
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: center;
+            }
+
+            .shrink-icon{
+                width: 60px !important;
+                min-width: 60px !important;
+            }
+
+            .shrink-icon img{
+                height: 35px !important;
+                max-height: 35px !important;
+            }
+
+            .br-mob{
+                border-radius: 20px !important;
+            }
+
+            .mobile-background-color{
+                background-color: #0B5CFF !important;
+                border-radius: 20px !important;
+            }
+
+            .border-box{
+                box-sizing: border-box !important;
+            }
+
+            .h-10{
+                height: 10px !important;
+                font-size: 10px !important;
+                line-height: 10px !important;
+            }
+
+            .desktop-only{
+                display: none !important;
+                font-size: 0px !important;
+                line-height: 0px !important;
+                height: 0px !important;
+            }
+
+            .mobile-only{
+                display: block !important;
+                font-size: inherit !important;
+                line-height: inherit !important;
+                height: auto !important;
+            }
+        }
+    </style>
+    <!--[if (gte mso 9)|(IE)]><style type=3D"text/css">table {border-collap=
+se: collapse !important;}</style><![endif]-->
+    <!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:Pixel=
+sPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+
+
+
+
+
+</head>
+
+<body style=3D"Margin:0;min-width:100%;background-color:#F2F2F4;margin-top:=
+0;margin-bottom:0;margin-right:0;margin-left:0;padding:0;width:100%;-webkit=
+-text-size-adjust:none;-ms-text-size-adjust:none;">
+<table bgcolor=3D"#F2F2F4" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"border-collapse: collapse; width: 100%; font-family: Inter, 'Helv=
+etica Neue', Arial, sans-serif; background-color:#F2F2F4;text-align: center=
+;" width=3D"100%">
+    <tbody>
+    <tr>
+        <td align=3D"center" style=3D"padding: 0; text-align: center;" clas=
+s=3D"">
+            <center class=3D"wrapper" style=3D"width:100%;table-layout:fixe=
+d;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;background-color:=
+#F2F2F4;background-image:none;background-repeat:repeat;background-position:=
+top left;background-attachment:scroll;">
+                <div class=3D"webkit" style=3D"max-width:650px;"><!--[if (g=
+te mso 9)|(IE)]><table width=3D"650" align=3D"center" style=3D"border-colla=
+pse: collapse;border-spacing:0;font-family:Arial, sans-serif;color:#000000;=
+width: 650px;"><tr><td width=3D"650" style=3D"padding:0;width: 650px;"><![e=
+ndif]-->
+                    <table align=3D"center" bgcolor=3D"#F2F2F4" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"outer" style=3D"border-colla=
+pse: collapse;border-spacing:0;font-family:Arial, sans-serif;color:#000000;=
+Margin:0 auto;width:100%;max-width:650px;"><!-- =3D=3D=3D Start Spacer =3D=
+=3D=3D -->
+                        <tbody>
+                        <tr bgcolor=3D"#F2F2F4">
+                            <td bgcolor=3D"#F2F2F4" class=3D"mob-reset-heig=
+ht" style=3D"padding: 0;font-size: 20px; line-height: 20px; height:20px;">&=
+nbsp;</td>
+                        </tr>
+                        <!-- =3D=3D=3D End Spacer =3D=3D=3D --><!-- =3D=3D=
+=3D Start Pre-Header =3D=3D=3D -->
+
+                        <!-- =3D=3D=3D End Pre-Header =3D=3D=3D --><!-- =3D=
+=3D=3D Start Pre-Header Whitespace (Do not edit) =3D=3D=3D -->
+                        <tr bgcolor=3D"#F2F2F4">
+                            <td bgcolor=3D"#F2F2F4" style=3D"padding: 0px; =
+display: none; max-height: 0px; overflow: hidden;" class=3D"">
+                                <div style=3D"display: none; max-height: 0p=
+x; overflow: hidden; mso-hide: all;">=CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+&nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbs=
+p; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+&nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbs=
+p; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C &nbsp; =E2=80=87 =EF=BB=BF</div>
+                            </td>
+                        </tr>
+                        <!-- =3D=3D=3D End Pre-Header Whitespace (Do not ed=
+it) =3D=3D=3D --><!-- =3D=3D=3D Start Single Logo + Text CTA =3D=3D=3D -->
+                        <tr bgcolor=3D"#F2F2F4">
+                            <td class=3D"px-40 pb-20" style=3D"padding: 0;"=
+><!-- =3D=3D=3D Start Here For Dynamic Content =3D=3D=3D -->
+                                <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" class=3D"mob-center" style=3D"border-collapse: collapse;" widt=
+h=3D"100%">
+                                    <tbody>
+                                    <tr>
+                                        <th class=3D"mob-100 mob-table mob-=
+center px-0 py-0" style=3D"width: 135px; max-width: 135px; padding: 0 0 20p=
+x 25px; font-weight: 400; text-align: left;" width=3D"135">
+                                            <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" class=3D"mob-100 mob-table mob-center" style=3D"wi=
+dth: 110px; min-width: 110px; border-collapse: collapse;" width=3D"110">
+                                                <tbody>
+                                                <tr>
+                                                    <td class=3D"mob-center=
+" style=3D"box-sizing: border-box; font-weight: 400; text-align: left;"><!-=
+- =3D=3D=3D Link =3D=3D=3D --><a href=3D"https://zoom.us/" target=3D"_blank=
+"><!-- =3D=3D=3D Image =3D=3D=3D --> <img alt=3D"Zoom" src=3D"https://click=
+.zoom.us/zoom-email-logo-blue" style=3D"border-width:0;-ms-interpolation-mo=
+de:bicubic;width:110px;max-width:110px;height:auto;display:inline-block;mar=
+gin: 0 auto;" width=3D"110"> </a></td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </th>
+                                        <th class=3D"mob-100 mob-table mob-=
+center px-0 pb-0 pt-10" style=3D"width: 490px; max-width: 490px; vertical-a=
+lign: top; box-sizing: border-box; font-family: Montserrat, 'Helvetica Neue=
+', Arial, sans-serif; font-weight: 600; font-size:14px; line-height:20px; c=
+olor: #999999; text-align: right; padding: 3px 25px 20px 0;" valign=3D"top"=
+ width=3D"490">
+                                            <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" class=3D"mob-100 mob-table mob-center" style=3D"wi=
+dth: 465px; min-width: 465px; border-collapse: collapse;" width=3D"465"><!-=
+- =3D=3D=3D [Row] Text CTA =3D=3D=3D -->
+                                                <tbody>
+                                                <tr>
+                                                    <td class=3D"mob-100 mo=
+b-table mob-center" style=3D"font-family: Inter, 'Helvetica Neue', Arial, s=
+ans-serif; font-weight: 600; font-size:16px; line-height:24px; color: #0B5C=
+FF; text-align: right; padding: 0;"><!-- =3D=3D=3D Link =3D=3D=3D --></td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </th>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <!-- =3D=3D=3D End Single Logo + Text CTA =3D=3D=3D=
+ --><!-- =3D=3D=3D Start Body Text 5 (White BG) =3D=3D=3D -->
+                        <tr bgcolor=3D"#F2F2F4">
+                            <td bgcolor=3D"#F2F2F4" class=3D"px-15"><!-- =
+=3D=3D=3D Start Here For Dynamic Content =3D=3D=3D -->
+                                <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"border-collapse: collapse;" width=3D"100%">
+                                    <tbody>
+                                    <tr>
+                                        <td bgcolor=3D"#ffffff" class=3D"px=
+-25 border-radius" style=3D"font-family: Inter, 'Helvetica Neue', Arial, sa=
+ns-serif; font-weight: 400; color:#10134A; padding: 25px 25px 20px 25px; te=
+xt-align: left; border-radius: 20px; background-color: #ffffff;">
+                                            <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse; display: inlin=
+e-block; font-family: Inter, 'Helvetica Neue', Arial, sans-serif;">
+                                                <tbody><!-- =3D=3D=3D [Row]=
+ Title =3D=3D=3D -->
+                                                <tr>
+                                                    <td class=3D"mob-title"=
+ style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif; fon=
+t-weight: 600; font-size:32px; line-height:38px; color: #10134A; text-align=
+: left; padding: 10px 0;">Start using AI Companion today</td>
+                                                </tr>
+
+                                                <!-- =3D=3D=3D [Row] Body t=
+ext =3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"font-famil=
+y: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size:=
+16px; line-height:24px; color: #10134A; text-align: left;padding: 10px 0;">=
+Hi User,<br /><br />As a thank you for being a valued Zoom customer, you no=
+w have access to key AI Companion features until you reach their limit&mdas=
+h;no payment or commitment required!<br /><br />For detailed instructions o=
+n how to use and set up each AI Companion feature, visit your Zoom app home=
+ screen to access the setup guide.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class=3D"mob-100 mo=
+b-table" style=3D"width: 600px; min-width: 600px; vertical-align: top; box-=
+sizing: border-box; padding: 0;" valign=3D"top" width=3D"600">
+                                                        <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" class=3D"mob-100 mob-table" style=3D"b=
+order-collapse: collapse;width: 600px; min-width: 600px; vertical-align: to=
+p; text-align: left;" valign=3D"top" width=3D"600">
+                                                            <tbody>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <!-- =3D=3D=3D [Row] Option=
+al Sub-title =3D=3D=3D --><!-- =3D=3D=3D [Row] 4x sponsors =3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"font-famil=
+y: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 400; text-align=
+: left; padding: 20px 0 10px 0;">
+                                                        <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse; di=
+splay: inline-block;font-family: Inter, 'Helvetica Neue', Arial, sans-serif=
+;">
+                                                            <tbody>
+                                                            <tr>
+                                                                <td align=
+=3D"left" bgcolor=3D"#0B5CFF" class=3D"border-radius-cta" style=3D"padding:=
+ 10px 30px 12px 30px; background-color: #0B5CFF; font-family: Inter, 'Helve=
+tica Neue', Arial, sans-serif; font-weight: 600; font-size: 16px; line-heig=
+ht: 15px; color: #ffffff; text-align: left; border-radius: 100px;"><!-- =3D=
+=3D=3D Link =3D=3D=3D --><a href=3D"https://www.zoom.com/en/products/ai-ass=
+istant/" style=3D"font-size: 16px; line-height: 16px; color: #ffffff; text-=
+decoration: none; font-weight: 600; font-family: Inter, 'Helvetica Neue', A=
+rial, sans-serif;" target=3D"_blank">Get Started</a></td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <!-- =3D=3D=3D Header Image=
+ =3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"font-famil=
+y: Montserrat, 'Helvetica Neue', Arial, sans-serif; text-align: left; paddi=
+ng: 0 0 10px 0;">
+                                                        <!-- =3D=3D=3D Link=
+ =3D=3D=3D -->
+                                                       =20
+                                                    </td>
+                                                </tr>
+<tr>
+                                                    <td style=3D"font-famil=
+y: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size:=
+24px; line-height:24px; color: #10134A; text-align: left;padding: 10px 0;">=
+What&rsquo;s included in AI Companion Basic</td>
+                                                </tr>
+                                                <!-- =3D=3D=3D [Row] Option=
+al Sub-title =3D=3D=3D -->
+
+                                                <!-- =3D=3D=3D [Row] Fancy =
+Bullets =3D=3D=3D -->
+
+                                                <!-- =3D=3D=3D [Row] CTA =
+=3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"font-famil=
+y: Montserrat, 'Helvetica Neue', Arial, sans-serif; text-align: left; paddi=
+ng: 0 0 10px 0;">
+                                                        <!-- =3D=3D=3D Link=
+ =3D=3D=3D -->
+                                                       =20
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                        <td bgcolor=3D"#ffffff" style=3D"pa=
+dding: 10px 25px; border-radius: 20px; background-color: #fafafe;" class=3D=
+"one-column border-radius pb-10">
+                                            <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse: collapse;=
+">
+                                                <tbody>
+                                                <!-- =3D=3D=3D [Row] Title =
+=3D=3D=3D -->
+                                                <!-- <tr>
+                                                    <td style=3D"font-famil=
+y: Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-=
+size:32px; line-height:38px; color: #10134A; text-align: left; padding: 10p=
+x 0;" class=3D"mob-title">
+                                                        Lorem ipsum dolor s=
+it amet consectetur adipisicing elit
+                                                    </td>
+                                                </tr> -->
+                                                <!-- =3D=3D=3D [Row] Image =
+/ Text Content Row =3D=3D=3D -->
+
+                                                <!-- =3D=3D=3D [Row] Image =
+/ Text Content Row =3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"padding: 0=
+;">
+                                                        <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse;dir=
+ection: ltr;" dir=3D"ltr" class=3D"dir-ltr mob-100 mob-table">
+                                                            <tr>
+                                                                <!-- =3D=3D=
+=3D Image column =3D=3D=3D -->
+                                                                <th width=
+=3D"220" style=3D"width: 210px; min-width: 220px; vertical-align: top;" cla=
+ss=3D"mob-100 mob-table" valign=3D"top">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"220" style=3D"bor=
+der-collapse: collapse;width: 220px; vertical-align: top;" class=3D"mob-100=
+ mob-table" align=3D"center">
+                                                                        <tb=
+ody>
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding: 15px 0; text-align: center; display: inline-block; b=
+ox-sizing: border-box; width:220px; max-width:220px; vertical-align: top;" =
+valign=3D"top" width=3D"220" class=3D"pt-10 pb-20 mob-100" align=3D"center"=
+>
+                                                                           =
+     <!-- =3D=3D=3D Link =3D=3D=3D -->
+                                                                           =
+     <a href=3D"https://zoom.us/" target=3D"_blank">
+                                                                           =
+         <!-- =3D=3D=3D Image =3D=3D=3D -->
+                                                                           =
+         <img alt=3D"" src=3D"https://click.zoom.com/l/84442/2024-10-14/c5h=
+yyf/84442/1728944439PqsoSwRj/Zoom_Notes_800x800_3.png=E2=80=A8" width=3D"22=
+0" class=3D"mx-auto mw-auto mob-100 border-radius-small" style=3D"border-wi=
+dth: 0;-ms-interpolation-mode: bicubic;width: 220px;max-width: 220px;margin=
+: 0 auto;height: auto;display: block;border-radius: 20px;" />
+                                                                           =
+     </a>
+                                                                           =
+ </td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                    <!-- =
+=3D=3D=3D Spacer =3D=3D=3D -->
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"bo=
+rder-collapse: collapse;">
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding: 0px; font-size: 1px; line-height: 1px; height: 1px;"=
+>&nbsp;</td>
+                                                                        </t=
+r>
+                                                                    </table=
+>
+                                                                </th>
+                                                                <!-- =3D=3D=
+=3D Spacer =3D=3D=3D -->
+                                                                <th style=
+=3D"width: 35px; vertical-align: middle;" valign=3D"middle" width=3D"35" cl=
+ass=3D"mob-hide">
+                                                                    <table =
+style=3D"border-collapse: collapse;width: 35px;" width=3D"35" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" align=3D"right">
+                                                                        <tb=
+ody>
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding:0;font-size: 10px; line-height: 10px; height: 10px;">=
+&nbsp;</td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                </th>
+                                                                <!-- =3D=3D=
+=3D Text Column =3D=3D=3D -->
+                                                                <th width=
+=3D"345" style=3D"width: 355px; min-width: 345px; vertical-align: middle; p=
+adding: 15px 0;" class=3D"mob-100 mob-table pt-0 pb-30" valign=3D"middle">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"345" style=3D"bor=
+der-collapse: collapse;width: 345px; min-width: 345px; vertical-align: midd=
+le; text-align: left;" class=3D"mob-100 mob-table" valign=3D"middle">
+                                                                        <tb=
+ody>
+                                                                        <!-=
+- =3D=3D=3D Title =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;=
+ font-weight: 500; font-size:15px; line-height:16px; color: #666487; text-a=
+lign: left; padding: 8px 0 0 0;">AI Companion</td>
+                                                                        </t=
+r>
+                                                                        <!-=
+- =3D=3D=3D Title =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;=
+ font-weight: 600; font-size:20px; line-height:24px; color: #10134A; text-a=
+lign: left; padding: 8px 0;">Access AI Companion on the web</td>
+                                                                        </t=
+r>
+                                                                        <!-=
+- =3D=3D=3D Body text =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font=
+-weight: 400; font-size:16px; line-height:24px; color: #10134A; text-align:=
+ left;padding: 8px 0;">AI Companion pulls context from across your work app=
+s and conversations to give you fast, relevant answers &mdash; all from you=
+r browser. <a href=3D"https://ai.zoom.us/" style=3D"text-decoration: none;c=
+olor: blue">Try it now</a></td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                </th>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <!-- =3D=3D=3D Start Spacer=
+ =3D=3D=3D -->
+
+                                                </tbody>
+                                            </table>
+                                        </td>
+
+                                    </tr>
+<td style=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-=
+weight: 400; text-align: left; padding: 10px 0 10px;"></td>
+                                    <tr>
+                                                    <td style=3D"padding: 0=
+;background-color:#fafafe;border-radius: 20px ">
+                                                        <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse;dir=
+ection: ltr;" dir=3D"ltr" class=3D"dir-ltr mob-100 mob-table">
+                                                            <tr>
+                                                               =20
+                                                                <!-- =3D=3D=
+=3D Text Column =3D=3D=3D -->
+                                                                <th width=
+=3D"345" style=3D"width: 355px; min-width: 345px; vertical-align: middle; p=
+adding: 15px 0px;padding-left:20px" class=3D"mob-100 mob-table pt-0 pb-30" =
+valign=3D"middle">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"345" style=3D"bor=
+der-collapse: collapse;width: 345px; min-width: 345px; vertical-align: midd=
+le; text-align: left;" class=3D"mob-100 mob-table" valign=3D"middle">
+                                                                        <tb=
+ody>
+                                                                        <!-=
+- =3D=3D=3D Title =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;=
+ font-weight: 500; font-size:15px; line-height:16px; color: #666487; text-a=
+lign: left; padding: 8px 0 0 0;">Meeting summary</td>
+                                                                        </t=
+r>
+                                                                        <!-=
+- =3D=3D=3D Title =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;=
+ font-weight: 600; font-size:20px; line-height:24px; color: #10134A; text-a=
+lign: left; padding: 8px 0;">No more manual note-taking</td>
+                                                                        </t=
+r>
+                                                                        <!-=
+- =3D=3D=3D Body text =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font=
+-weight: 400; font-size:16px; line-height:24px; color: #10134A; text-align:=
+ left;padding: 8px 0;">Let meeting summary summarize your meetings, so you =
+can stay engaged and make the most of every moment.</td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                </th>
+                                                                <!-- =3D=3D=
+=3D Spacer =3D=3D=3D -->
+                                                                <th style=
+=3D"width: 35px; vertical-align: middle;" valign=3D"middle" width=3D"35" cl=
+ass=3D"mob-hide">
+                                                                    <table =
+style=3D"border-collapse: collapse;width: 35px;" width=3D"35" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" align=3D"right">
+                                                                        <tb=
+ody>
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding:0;font-size: 10px; line-height: 10px; height: 10px;">=
+&nbsp;</td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                </th>
+                                                                <!-- =3D=3D=
+=3D Image column =3D=3D=3D -->
+                                                                <th width=
+=3D"220" style=3D"width: 210px; min-width: 220px; vertical-align: top;" cla=
+ss=3D"mob-100 mob-table" valign=3D"top">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"220" style=3D"bor=
+der-collapse: collapse;width: 220px; vertical-align: top;" class=3D"mob-100=
+ mob-table" align=3D"center">
+                                                                        <tb=
+ody>
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding: 15px 0px; text-align: center; display: inline-block;=
+ box-sizing: border-box; width:220px; max-width:220px; vertical-align: top;=
+" valign=3D"top" width=3D"220" class=3D"pt-10 pb-20 mob-100" align=3D"cente=
+r">
+                                                                           =
+     <!-- =3D=3D=3D Link =3D=3D=3D -->
+                                                                           =
+     <a href=3D"https://zoom.us/" target=3D"_blank">
+                                                                           =
+         <!-- =3D=3D=3D Image =3D=3D=3D -->
+                                                                           =
+         <img alt=3D"" src=3D"https://storage.pardot.com/84442/1728944373nJ=
+Dcru6W/Zoom_Notes_800x800_1.png" width=3D"220" class=3D"mx-auto mw-auto mob=
+-100 border-radius-small" style=3D"border-width: 0;-ms-interpolation-mode: =
+bicubic;width: 220px;max-width: 220px;margin: 0 auto;height: auto;display: =
+block;border-radius: 20px;" />
+                                                                           =
+     </a>
+                                                                           =
+ </td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                    <!-- =
+=3D=3D=3D Spacer =3D=3D=3D -->
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"bo=
+rder-collapse: collapse;">
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding: 0px; font-size: 1px; line-height: 1px; height: 1px;"=
+>&nbsp;</td>
+                                                                        </t=
+r>
+                                                                    </table=
+>
+                                                                </th>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                    <tr>
+                                        <td style=3D"font-family: Inter, 'H=
+elvetica Neue', Arial, sans-serif; font-weight: 400; text-align: left; padd=
+ing: 10px 0 10px;"></td>
+                                    </tr>
+                                    <tr>
+
+                                        <td bgcolor=3D"#ffffff" style=3D"pa=
+dding: 10px 25px; border-radius: 20px; background-color: #fafafe;" class=3D=
+"one-column border-radius pb-10">
+                                            <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse: collapse;=
+">
+                                                <tbody>
+                                                <!-- =3D=3D=3D [Row] Title =
+=3D=3D=3D -->
+                                                <!-- <tr>
+                                                    <td style=3D"font-famil=
+y: Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-=
+size:32px; line-height:38px; color: #10134A; text-align: left; padding: 10p=
+x 0;" class=3D"mob-title">
+                                                        Lorem ipsum dolor s=
+it amet consectetur adipisicing elit
+                                                    </td>
+                                                </tr> -->
+                                                <!-- =3D=3D=3D [Row] Image =
+/ Text Content Row =3D=3D=3D -->
+
+
+
+
+                                                <!-- =3D=3D=3D [Row] Text /=
+ Image Content Row =3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"padding: 0=
+;background-color: #f6f6fa">
+                                                        <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse;dir=
+ection: ltr;" dir=3D"ltr" class=3D"dir-ltr mob-100 mob-table">
+                                                            <tr>
+                                                                <td style=
+=3D"padding: 0;">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: =
+collapse;direction: rtl;" dir=3D"rtl" class=3D"dir-rtl mob-100 mob-table">
+                                                                        <tr=
+>
+                                                                           =
+ <!-- =3D=3D=3D Text Column =3D=3D=3D -->
+                                                                           =
+ <th width=3D"345" style=3D"width: 345px; min-width: 345px; vertical-align:=
+ middle;direction: ltr; padding: 15px 0;" dir=3D"ltr" class=3D"dir-ltr mob-=
+100 mob-table pt-0 pb-30" valign=3D"middle">
+                                                                           =
+     <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"345" =
+style=3D"border-collapse: collapse;width: 345px; min-width: 345px; vertical=
+-align: middle; text-align: left;" class=3D"mob-100 mob-table" valign=3D"mi=
+ddle">
+                                                                           =
+         <tbody>
+                                                                           =
+         <!-- =3D=3D=3D Title =3D=3D=3D -->
+                                                                           =
+         <tr>
+                                                                           =
+             <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial,=
+ sans-serif; font-weight: 500; font-size:15px; line-height:16px; color: #66=
+6487; text-align: left; padding: 8px 0 0 0;">Meeting questions</td>
+                                                                           =
+         </tr>
+                                                                           =
+         <!-- =3D=3D=3D Title =3D=3D=3D -->
+                                                                           =
+         <tr>
+                                                                           =
+             <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial,=
+ sans-serif; font-weight: 600; font-size:20px; line-height:24px; color: #10=
+134A; text-align: left; padding: 8px 0;">Joined a meeting late?</td>
+                                                                           =
+         </tr>
+                                                                           =
+         <!-- =3D=3D=3D Body text =3D=3D=3D -->
+                                                                           =
+         <tr>
+                                                                           =
+             <td style=3D"font-family: Inter, 'Helvetica Neue', Arial, sans=
+-serif; font-weight: 400; font-size:16px; line-height:24px; color: #10134A;=
+ text-align: left;padding: 8px 0;">Ask AI Companion about what you missed a=
+nd get real-time responses to your meeting questions during the call.</td>
+                                                                           =
+         </tr>
+                                                                           =
+         </tbody>
+                                                                           =
+     </table>
+                                                                           =
+ </th>
+                                                                           =
+  <!-- =3D=3D=3D Spacer =3D=3D=3D -->
+                                                                           =
+ <th style=3D"width: 35px; vertical-align: middle;" valign=3D"middle" width=
+=3D"35" class=3D"mob-hide">
+                                                                           =
+     <table style=3D"border-collapse: collapse;width: 35px;" width=3D"35" b=
+order=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"right">
+                                                                           =
+         <tbody>
+                                                                           =
+         <tr>
+                                                                           =
+             <td style=3D"padding:0;font-size: 10px; line-height: 10px; hei=
+ght: 10px;">&nbsp;</td>
+                                                                           =
+         </tr>
+                                                                           =
+         </tbody>
+                                                                           =
+     </table>
+                                                                           =
+ </th>
+                                                                           =
+ <!-- =3D=3D=3D Image column =3D=3D=3D -->
+                                                                           =
+ <th width=3D"220" style=3D"width: 220px; min-width: 220px; vertical-align:=
+ top;direction: ltr;" dir=3D"ltr" class=3D"dir-ltr mob-100 mob-table" valig=
+n=3D"top">
+                                                                           =
+     <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"220" =
+style=3D"border-collapse: collapse;width: 220px;" class=3D"mob-100 mob-tabl=
+e" align=3D"center">
+                                                                           =
+         <tbody>
+                                                                           =
+         <tr>
+                                                                           =
+             <td style=3D"padding: 15px 0; text-align: center; display: inl=
+ine-block; box-sizing: border-box; width:220px; max-width:220px;" width=3D"=
+220" class=3D"pt-10 pb-20 mob-100 mw-auto" align=3D"center">
+                                                                           =
+                 <!-- =3D=3D=3D Link =3D=3D=3D -->
+                                                                           =
+                 <a href=3D"https://zoom.us/" target=3D"_blank">
+                                                                           =
+                     <!-- =3D=3D=3D Image =3D=3D=3D -->
+                                                                           =
+                     <img alt=3D"" src=3D"https://click.zoom.com/l/84442/20=
+24-10-14/c5hyyb/84442/1728944406d8wnO3LP/Zoom_Notes_800x800_2.png" width=3D=
+"220" class=3D"mx-auto mw-auto mob-100 border-radius-small" style=3D"border=
+-width: 0;-ms-interpolation-mode: bicubic;width: 220px;max-width: 220px;mar=
+gin: 0 auto;height: auto;display: block;border-radius: 20px;" />
+                                                                           =
+                 </a>
+                                                                           =
+             </td>
+                                                                           =
+         </tr>
+                                                                           =
+         </tbody>
+                                                                           =
+     </table>
+                                                                           =
+     <!-- =3D=3D=3D Spacer =3D=3D=3D -->
+                                                                           =
+     <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+ style=3D"border-collapse: collapse;">
+                                                                           =
+         <tr>
+                                                                           =
+             <td style=3D"padding: 0px; font-size: 1px; line-height: 1px; h=
+eight: 1px;">&nbsp;</td>
+                                                                           =
+         </tr>
+                                                                           =
+     </table>
+                                                                           =
+ </th>
+                                                                        </t=
+r>
+                                                                    </table=
+>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+
+
+
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style=3D"font-family: Inter, 'H=
+elvetica Neue', Arial, sans-serif; font-weight: 400; text-align: left; padd=
+ing: 10px 0 10px;">
+                                        </td>
+
+                                    <tr>
+                                        <td style=3D"font-family: Inter, 'H=
+elvetica Neue', Arial, sans-serif; font-weight: 400; text-align: left; padd=
+ing: 10px 0 10px;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td bgcolor=3D"#ffffff" style=3D"pa=
+dding: 10px 25px; border-radius: 20px; background-color: #fafafe;" class=3D=
+"one-column border-radius pb-10">
+                                            <table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse: collapse;=
+">
+                                                <tbody>
+                                                <!-- =3D=3D=3D [Row] Title =
+=3D=3D=3D -->
+                                                <!-- <tr>
+                                                    <td style=3D"font-famil=
+y: Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-=
+size:32px; line-height:38px; color: #10134A; text-align: left; padding: 10p=
+x 0;" class=3D"mob-title">
+                                                        Lorem ipsum dolor s=
+it amet consectetur adipisicing elit
+                                                    </td>
+                                                </tr> -->
+                                                <!-- =3D=3D=3D [Row] Image =
+/ Text Content Row =3D=3D=3D -->
+
+                                                <!-- =3D=3D=3D [Row] Image =
+/ Text Content Row =3D=3D=3D -->
+                                                <tr>
+                                                    <td style=3D"padding: 0=
+;">
+                                                        <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse;dir=
+ection: ltr;" dir=3D"ltr" class=3D"dir-ltr mob-100 mob-table">
+                                                            <tr>
+                                                                 <!-- =3D=
+=3D=3D Text Column =3D=3D=3D -->
+                                                                <th width=
+=3D"345" style=3D"width: 355px; min-width: 345px; vertical-align: middle; p=
+adding: 15px 0;" class=3D"mob-100 mob-table pt-0 pb-30" valign=3D"middle">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"345" style=3D"bor=
+der-collapse: collapse;width: 345px; min-width: 345px; vertical-align: midd=
+le; text-align: left;" class=3D"mob-100 mob-table" valign=3D"middle">
+                                                                        <tb=
+ody>
+                                                                        <!-=
+- =3D=3D=3D Title =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;=
+ font-weight: 500; font-size:15px; line-height:16px; color: #666487; text-a=
+lign: left; padding: 8px 0 0 0;">Ask AI Companion</td>
+                                                                        </t=
+r>
+                                                                        <!-=
+- =3D=3D=3D Title =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;=
+ font-weight: 600; font-size:20px; line-height:24px; color: #10134A; text-a=
+lign: left; padding: 8px 0;">Get help whenever you need it</td>
+                                                                        </t=
+r>
+                                                                        <!-=
+- =3D=3D=3D Body text =3D=3D=3D -->
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font=
+-weight: 400; font-size:16px; line-height:24px; color: #10134A; text-align:=
+ left;padding: 8px 0;">Ask AI Companion for instant support with composing =
+messages, brainstorming ideas, and more anytime&mdash;even outside of meeti=
+ngs.</td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                </th>
+                                                                <!-- =3D=3D=
+=3D Spacer =3D=3D=3D -->
+                                                                <th style=
+=3D"width: 35px; vertical-align: middle;" valign=3D"middle" width=3D"35" cl=
+ass=3D"mob-hide">
+                                                                    <table =
+style=3D"border-collapse: collapse;width: 35px;" width=3D"35" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" align=3D"right">
+                                                                        <tb=
+ody>
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding:0;font-size: 10px; line-height: 10px; height: 10px;">=
+&nbsp;</td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                </th>
+                                                                <!-- =3D=3D=
+=3D Image column =3D=3D=3D -->
+                                                                <th width=
+=3D"220" style=3D"width: 210px; min-width: 220px; vertical-align: top;" cla=
+ss=3D"mob-100 mob-table" valign=3D"top">
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"220" style=3D"bor=
+der-collapse: collapse;width: 220px; vertical-align: top;" class=3D"mob-100=
+ mob-table" align=3D"center">
+                                                                        <tb=
+ody>
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding: 15px 0; text-align: center; display: inline-block; b=
+ox-sizing: border-box; width:220px; max-width:220px; vertical-align: top;" =
+valign=3D"top" width=3D"220" class=3D"pt-10 pb-20 mob-100" align=3D"center"=
+>
+                                                                           =
+     <!-- =3D=3D=3D Link =3D=3D=3D -->
+                                                                           =
+     <a href=3D"https://zoom.us/" target=3D"_blank">
+                                                                           =
+         <!-- =3D=3D=3D Image =3D=3D=3D -->
+                                                                           =
+         <img alt=3D"" src=3D"https://click.zoom.com/l/84442/2024-10-14/c5h=
+yym/84442/1728944480BJulrM4A/Zoom_Notes_800x800_5.png=E2=80=A8" width=3D"22=
+0" class=3D"mx-auto mw-auto mob-100 border-radius-small" style=3D"border-wi=
+dth: 0;-ms-interpolation-mode: bicubic;width: 220px;max-width: 220px;margin=
+: 0 auto;height: auto;display: block;border-radius: 20px;" />
+                                                                           =
+     </a>
+                                                                           =
+ </td>
+                                                                        </t=
+r>
+                                                                        </t=
+body>
+                                                                    </table=
+>
+                                                                    <!-- =
+=3D=3D=3D Spacer =3D=3D=3D -->
+                                                                    <table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"bo=
+rder-collapse: collapse;">
+                                                                        <tr=
+>
+                                                                           =
+ <td style=3D"padding: 0px; font-size: 1px; line-height: 1px; height: 1px;"=
+>&nbsp;</td>
+                                                                        </t=
+r>
+                                                                    </table=
+>
+                                                                </th>
+                                                               =20
+                                                              =20
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <!-- =3D=3D=3D Start Spacer=
+ =3D=3D=3D -->
+
+                                                </tbody>
+                                            </table>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td style=3D"font-family: Inter, 'H=
+elvetica Neue', Arial, sans-serif; font-weight: 400; text-align: left; padd=
+ing: 10px 0 10px;">
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td style=3D"font-family: Inter, 'H=
+elvetica Neue', Arial, sans-serif; font-weight: 400; text-align: left; padd=
+ing: 10px 0 10px;">
+                                        </td>
+                                    </tr>
+
+
+
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+        </td>
+    </tr>
+    <!-- =3D=3D=3D End Body Text 5 (White BG) =3D=3D=3D --><!-- =3D=3D=3D S=
+tart Spacer =3D=3D=3D --><!--[if !mso]><!---->
+    <tr bgcolor=3D"#F2F2F4">
+        <td bgcolor=3D"#F2F2F4" style=3D"padding: 0;font-size: 20px; line-h=
+eight: 20px; height:20px;" class=3D"">&nbsp;</td>
+    </tr>
+    <!--[endif]----><!-- =3D=3D=3D End Spacer =3D=3D=3D --><!-- =3D=3D=3D S=
+tart Social 1 (Bloom) =3D=3D=3D -->
+    <tr bgcolor=3D"#F2F2F4">
+        <td bgcolor=3D"#F2F2F4" class=3D"px-15"><!-- =3D=3D=3D Start Here F=
+or Dynamic Content =3D=3D=3D -->
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"border-collapse: collapse;" width=3D"100%">
+                <tbody>
+                <tr>
+                    <td bgcolor=3D"#0B5CFF" class=3D"px-25 border-radius" s=
+tyle=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-weigh=
+t: 400; color:#ffffff; padding: 15px 25px; text-align: left; border-radius:=
+ 20px; background-color: #0B5CFF;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-collapse: collapse; display: inline-block; font-fami=
+ly: Inter, 'Helvetica Neue', Arial, sans-serif;">
+                            <tbody><!-- =3D=3D=3D [Row] Social =3D=3D=3D --=
+>
+                            <tr>
+                                <td class=3D"mob-100 mob-table" style=3D"wi=
+dth: 600px; min-width: 600px; vertical-align: top; box-sizing: border-box; =
+padding: 0;" valign=3D"top" width=3D"600">
+                                    <table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"mob-100 mob-table" style=3D"border-collapse: coll=
+apse;width: 600px; min-width: 600px; vertical-align: top; text-align: left;=
+" valign=3D"top" width=3D"600">
+                                        <tbody>
+                                        <tr><!-- =3D=3D=3D Column 1 =3D=3D=
+=3D -->
+                                            <th align=3D"center" class=3D"m=
+ob-100 mob-table" style=3D"font-weight: 400; width: 370px; min-width: 370px=
+; vertical-align: top; box-sizing: border-box;text-align: center; padding: =
+0;" valign=3D"top" width=3D"370">
+                                                <table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mob-100 mob-table" s=
+tyle=3D"width: 370px; min-width: 370px; vertical-align: top; text-align: ce=
+nter;" valign=3D"top" width=3D"370">
+                                                    <tbody>
+                                                    <tr><!-- =3D=3D=3D Text=
+ =3D=3D=3D -->
+                                                        <td class=3D"pt-0" =
+style=3D"vertical-align: top; box-sizing: border-box; font-family: Montserr=
+at, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size:20px; =
+line-height:23px; color: #ffffff; text-align: left; padding: 6px 0 0 0;" va=
+lign=3D"top">Catch us on social</td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </th>
+                                            <!-- =3D=3D=3D Spacer =3D=3D=3D=
+ -->
+                                            <th class=3D"mob-hide" style=3D=
+"border-collapse: collapse;width: 30px; vertical-align: top;padding: 0;bord=
+er:none;" valign=3D"top" width=3D"30">
+                                                <table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: col=
+lapse;width: 30px;" width=3D"30">
+                                                    <tbody>
+                                                    <tr>
+                                                        <td style=3D"paddin=
+g: 0;font-size: 10px; line-height: 10px; height:10px;" class=3D"">&nbsp;</t=
+d>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </th>
+                                            <!-- =3D=3D=3D Column 2 =3D=3D=
+=3D -->
+                                            <th align=3D"center" class=3D"m=
+ob-100 mob-table mob-left" style=3D"font-weight: 400; width: 200px; min-wid=
+th: 200px; vertical-align: top; box-sizing: border-box;text-align: right; p=
+adding: 0;" valign=3D"top" width=3D"200">
+                                                <table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mob-100 mob-table mo=
+b-left" style=3D"width: 200px; min-width: 200px; vertical-align: top; text-=
+align: right;" valign=3D"top" width=3D"200">
+                                                    <tbody>
+                                                    <tr><!-- =3D=3D=3D Soci=
+al Images =3D=3D=3D -->
+                                                        <td class=3D"mob-le=
+ft pt-15" style=3D"vertical-align: top; box-sizing: border-box; font-family=
+: Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-s=
+ize:20px; line-height:14px; color: #0B5CFF; text-align: right; padding: 0;"=
+ valign=3D"top"><a href=3D"https://twitter.com/zoom" style=3D"text-decorati=
+on: none;" target=3D"_blank"><img alt=3D"Twitter" height=3D"35" src=3D"http=
+s://click.zoom.us/social-twitter-circle-white" style=3D"border-width:0;-ms-=
+interpolation-mode:bicubic;height:35px;max-height:35px!important;width:auto=
+;display:inline-block;margin: 0 auto;"></a><a href=3D"https://www.linkedin.=
+com/company/zoom-video-communications/" style=3D"text-decoration: none;" ta=
+rget=3D"_blank"><img alt=3D"LinkedIn" height=3D"35" src=3D"https://click.zo=
+om.us/social-linkedin-circle-white" style=3D"border-width:0;-ms-interpolati=
+on-mode:bicubic;height:35px;max-height:35px!important;width:auto;display:in=
+line-block;margin: 0 auto;"></a><a href=3D"https://www.instagram.com/zoom/"=
+ style=3D"text-decoration: none;" target=3D"_blank"><img alt=3D"Instagram" =
+height=3D"35" src=3D"https://click.zoom.us/social-instagram-circle-white" s=
+tyle=3D"border-width:0;-ms-interpolation-mode:bicubic;height:35px;max-heigh=
+t:35px!important;width:auto;display:inline-block;margin: 0 auto;"></a><a hr=
+ef=3D"https://blog.zoom.us/" style=3D"text-decoration: none;" target=3D"_bl=
+ank"><img alt=3D"Blog" height=3D"35" src=3D"https://click.zoom.us/social-bl=
+og-circle-white" style=3D"border-width:0;-ms-interpolation-mode:bicubic;hei=
+ght:35px;max-height:35px!important;width:auto;display:inline-block;margin: =
+0 auto;"></a></td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </th>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <!-- =3D=3D=3D End Social 1 (Bloom) =3D=3D=3D --><!-- =3D=3D=3D Start S=
+pacer =3D=3D=3D -->
+    <tr bgcolor=3D"#F2F2F4">
+        <td bgcolor=3D"#F2F2F4" style=3D"padding: 0;font-size: 20px; line-h=
+eight: 20px; height:20px;" class=3D"">&nbsp;</td>
+    </tr>
+    <!-- =3D=3D=3D End Spacer =3D=3D=3D --><!-- =3D=3D=3D Start Footer 1 =
+=3D=3D=3D -->
+    <tr bgcolor=3D"#F2F2F4">
+        <td bgcolor=3D"#F2F2F4" class=3D"px-15"><!-- =3D=3D=3D Start Here F=
+or Dynamic Content =3D=3D=3D -->
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"border-collapse: collapse;" width=3D"100%">
+                <tbody>
+                <tr>
+                    <td bgcolor=3D"#F2F2F4" class=3D"pt-10 mob-left" style=
+=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 4=
+00; color:#B6B6C2; padding: 15px 25px 0 25px; text-align: center;background=
+-color: #F2F2F4;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"mob-left" style=3D"border-collapse: collapse; display: inli=
+ne-block; font-family: Inter, 'Helvetica Neue', Arial, sans-serif;">
+                            <tbody><!-- =3D=3D=3D Footer text =3D=3D=3D -->
+                            <tr>
+                                <td class=3D"mob-left" id=3D"footerlinks" s=
+tyle=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-weigh=
+t: 400; font-size:13px; line-height:18px; color: #B6B6C2; text-align: cente=
+r;padding: 0;">Visit <a href=3D"https://zoom.us/" style=3D"color:#B6B6C2; t=
+ext-decoration: underline;" target=3D"_blank">zoom.com</a><br>
+                                    <a href=3D"tel:18887999666" style=3D"co=
+lor: #B6B6C2; text-decoration: none;" target=3D"blank">1-888-799-9666</a><b=
+r>
+                                    <a href=3D"https://maps.app.goo.gl/Dcve=
+gDXGZPGQN2X16" style=3D"color: #B6B6C2; text-decoration: none;" target=3D"b=
+lank">55 Almaden Blvd., San Jose, CA 95113</a><br>=C2=A9 2026 Zoom - All Ri=
+ghts Reserved</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <!-- =3D=3D=3D End Footer 1 =3D=3D=3D --><!-- =3D=3D=3D Start Footer 2 =
+=3D=3D=3D -->
+    <tr bgcolor=3D"#F2F2F4">
+        <td bgcolor=3D"#F2F2F4" class=3D"px-15"><!-- =3D=3D=3D Start Here F=
+or Dynamic Content =3D=3D=3D -->
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"border-collapse: collapse;" width=3D"100%">
+                <tbody>
+                <tr>
+                    <td bgcolor=3D"#F2F2F4" class=3D"pt-10 mob-left" style=
+=3D"font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 4=
+00; color:#B6B6C2; padding: 15px 25px 25px 25px; text-align: center;backgro=
+und-color: #F2F2F4;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"mob-left" style=3D"border-collapse: collapse; display: inli=
+ne-block; font-family: Inter, 'Helvetica Neue', Arial, sans-serif;">
+                            <tbody><!-- =3D=3D=3D Footer text =3D=3D=3D -->
+                            <tr>
+                                <td class=3D"mob-left" style=3D"font-family=
+: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size:1=
+3px; line-height: 18px; color: #B6B6C2; text-align: center;padding: 0;">You=
+'re receiving this email because you signed up for a Zoom&nbsp;account. You=
+ can <a href=3D"https://www.zoom.us/update-preferences?email=3Demailto=
+@gmail.com&amp;fr=3Dpd" style=3D"color:#B6B6C2; text-decoration: underline;=
+">update your preferences</a> at any&nbsp;time. If you wish to be removed f=
+rom our email list,&nbsp;<a href=3D"https://www.zoom.us/unsubscribe/u?email=
+=3Demailto@gmail.com&amp;fr=3Dpd" style=3D"color:#B6B6C2; text-decorat=
+ion: underline;">unsubscribe</a>.</td>
+                            </tr>
+                            <!-- =3D=3D=3D Pref Center Link (invisible) =3D=
+=3D=3D -->
+                            <tr>
+                                <td class=3D"mob-left" style=3D"font-family=
+: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size:2=
+px; line-height:2px; color: #10134A; text-align: center;padding: 0;"><a hre=
+f=3D"{{{EmailPreferenceCenter_654}}}" style=3D"color:#10134A; text-decorati=
+on: none;">&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align=3D"left" class=3D"em_grayfooter" =
+style=3D"font-size:1px; line-height:1px; color:#F2F2F4;"><a href=3D"https:/=
+/click.zoom.us/l/84442/2023-06-15/c54w9k?utm_source=3Dpardot_invisible" sty=
+le=3D"color:#F2F2F4; text-decoration: underline;">&nbsp;</a></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <!-- =3D=3D=3D End Footer 2 =3D=3D=3D --><!-- =3D=3D=3D Start Spacer =
+=3D=3D=3D --><!--[if !mso]><!---->
+    <tr bgcolor=3D"#F2F2F4">
+        <td bgcolor=3D"#F2F2F4" style=3D"padding: 0;font-size: 20px; line-h=
+eight: 20px; height:20px;" class=3D"">&nbsp;</td>
+    </tr>
+    <!--[endif]----><!-- =3D=3D=3D End Spacer =3D=3D=3D -->
+    </tbody>
+</table>
+<!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]--></div>
+</center>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- =3D=3D=3D Start Pixel to force mobile =3D=3D=3D -->
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"mob-hide" style=3D"width: 650px; border-collapse: collapse;" width=
+=3D"650">
+    <tbody>
+    <tr>
+        <td class=3D"mob-hide" height=3D"1" style=3D"min-width:650px; font-=
+size:0px;line-height:0px;"><img height=3D"1" src=3D"https://click.zoom.us/p=
+artner-placeholder" style=3D"width: 650px; min-width: 650px; height: 1px; t=
+ext-decoration: none; border: none; -ms-interpolation-mode: bicubic;" width=
+=3D"650"></td>
+    </tr>
+    </tbody>
+</table>
+<!-- =3D=3D=3D End Pixel to force mobile =3D=3D=3D -->
+</body>
+
+</html>

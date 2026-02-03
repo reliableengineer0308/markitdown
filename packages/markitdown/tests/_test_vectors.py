@@ -88,6 +88,26 @@ GENERAL_TEST_VECTORS = [
         must_not_include=[],
     ),
     FileTestVector(
+        filename="test_marketing.eml",
+        mimetype="message/rfc822",
+        charset="ascii",
+        url=None,
+        must_include=[
+            "# Start using AI Companion today",
+            "**From:** Zoom <billing@zoom.us>",
+            "**To:** emailto@gmail.com",
+            "**Date:** Thu, 22 Jan 2026 19:42:44 +0000",
+            "AI Companion",
+            "![",
+            "[Get Started](",
+            "[![",
+        ],
+        must_not_include=[
+            "| --- |",
+            "[Image]",
+        ],
+    ),
+    FileTestVector(
         filename="test.pdf",
         mimetype="application/pdf",
         charset=None,
