@@ -455,9 +455,9 @@ def test_outlook_msg_metadata() -> None:
     assert "**Subject:** Test Email Message" in md
     assert "This is the body of the test email message" in md
 
-    # New metadata fields
-    assert "**CC:** cc.recipient@example.com" in md
-    assert "**BCC:** bcc.recipient@example.com" in md
+    # New metadata fields (multiple CC and BCC addresses, semicolon-separated)
+    assert "**CC:** cc1.recipient@example.com; cc2.recipient@example.com" in md
+    assert "**BCC:** bcc1.recipient@example.com; bcc2.recipient@example.com" in md
     assert "**Date Sent:** 2025-01-15 10:30:00 UTC" in md
 
     # Attachment listing
@@ -536,6 +536,83 @@ def test_outlook_msg_no_optional_fields() -> None:
         os.unlink(tmp_path)
 
 
+def test_outlook_msg_multiple_cc_bcc() -> None:
+    """Test that multiple CC and BCC addresses are preserved in the output.
+
+    Builds a synthetic .msg where PidTagDisplayCc and PidTagDisplayBcc each
+    contain three semicolon-separated addresses (the format Outlook uses for
+    multiple recipients in those display-string properties).
+    """
+    import struct
+    import tempfile
+    from extract_msg import OleWriter
+
+    def _utf16le(s: str) -> bytes:
+        return s.encode("utf-16-le")
+
+    # property entry: type(2) | id(2) | flags(4) | value(8)  — all LE
+    def _prop(prop_id, prop_type, value):
+        return struct.pack("<HHI", prop_type, prop_id, 0) + struct.pack("<Q", value)
+
+    cc_value  = "cc1@example.com; cc2@example.com; cc3@example.com"
+    bcc_value = "bcc1@example.com; bcc2@example.com; bcc3@example.com"
+
+    streams = {
+        "__substg1.0_0C1F001F": _utf16le("sender@example.com"),
+        "__substg1.0_0E04001F": _utf16le("to@example.com"),
+        "__substg1.0_0E0E001F": _utf16le(cc_value),
+        "__substg1.0_0E0F001F": _utf16le(bcc_value),
+        "__substg1.0_0037001F": _utf16le("Multi CC/BCC Subject"),
+        "__substg1.0_1000001F": _utf16le("Body text."),
+    }
+
+    # Root properties blob (32-byte header + one entry per stream)
+    props = b"\x00" * 8 + struct.pack("<4I", 1, 0, 1, 0) + b"\x00" * 8
+    for name, data in streams.items():
+        prop_id = int(name.split("_")[3][:4], 16)
+        props += _prop(prop_id, 0x001F, len(data))
+
+    with tempfile.NamedTemporaryFile(suffix=".msg", delete=False) as tmp:
+        tmp_path = tmp.name
+
+    try:
+        writer = OleWriter()
+        writer.addEntry("__properties_version1.0", props)
+        for name, data in streams.items():
+            writer.addEntry(name, data)
+        # named-properties (empty, required by spec)
+        writer.addEntry("__nameid_version1.0/__substg1.0_00020102", b"")
+        writer.addEntry("__nameid_version1.0/__substg1.0_00030102", b"")
+        writer.addEntry("__nameid_version1.0/__substg1.0_00040102", b"")
+        # recipient sub-storage (required for accepts() brute-force check)
+        writer.addEntry(
+            "__recip_version1.0_#00000000/__substg1.0_3001001F",
+            _utf16le("to@example.com"),
+        )
+        writer.write(tmp_path)
+
+        markitdown = MarkItDown()
+        result = markitdown.convert(tmp_path)
+        md = result.text_content
+
+        # All three CC addresses present on a single line
+        assert "**CC:** cc1@example.com; cc2@example.com; cc3@example.com" in md
+        # All three BCC addresses present on a single line
+        assert "**BCC:** bcc1@example.com; bcc2@example.com; bcc3@example.com" in md
+
+        # Every individual address is reachable in the output
+        for addr in ("cc1@example.com", "cc2@example.com", "cc3@example.com"):
+            assert addr in md
+        for addr in ("bcc1@example.com", "bcc2@example.com", "bcc3@example.com"):
+            assert addr in md
+
+        # Ordering is still correct
+        assert md.index("**CC:**") < md.index("**BCC:**")
+        assert md.index("**BCC:**") < md.index("**Subject:**")
+    finally:
+        os.unlink(tmp_path)
+
+
 if __name__ == "__main__":
     """Runs this file's tests from the command line."""
     for test in [
@@ -552,6 +629,7 @@ if __name__ == "__main__":
         test_markitdown_llm,
         test_outlook_msg_metadata,
         test_outlook_msg_no_optional_fields,
+        test_outlook_msg_multiple_cc_bcc,
     ]:
         print(f"Running {test.__name__}...", end="")
         test()
