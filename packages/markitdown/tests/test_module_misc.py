@@ -441,6 +441,101 @@ def test_markitdown_llm() -> None:
     validate_strings(result, PPTX_TEST_STRINGS)
 
 
+def test_outlook_msg_metadata() -> None:
+    """Test that Outlook MSG conversion extracts CC, BCC, Date Sent, and attachments."""
+    markitdown = MarkItDown()
+    result = markitdown.convert(
+        os.path.join(TEST_FILES_DIR, "test_outlook_msg.msg")
+    )
+    md = result.text_content
+
+    # Original fields still present
+    assert "**From:** test.sender@example.com" in md
+    assert "**To:** test.recipient@example.com" in md
+    assert "**Subject:** Test Email Message" in md
+    assert "This is the body of the test email message" in md
+
+    # New metadata fields
+    assert "**CC:** cc.recipient@example.com" in md
+    assert "**BCC:** bcc.recipient@example.com" in md
+    assert "**Date Sent:** 2025-01-15 10:30:00 UTC" in md
+
+    # Attachment listing
+    assert "**Attachments:**" in md
+    assert "- test_attachment.txt" in md
+
+    # Header ordering: From before To before CC before BCC before Subject before Date Sent
+    assert md.index("**From:**") < md.index("**To:**")
+    assert md.index("**To:**") < md.index("**CC:**")
+    assert md.index("**CC:**") < md.index("**BCC:**")
+    assert md.index("**BCC:**") < md.index("**Subject:**")
+    assert md.index("**Subject:**") < md.index("**Date Sent:**")
+
+    # Attachments listed before body content
+    assert md.index("**Attachments:**") < md.index("## Content")
+
+
+def test_outlook_msg_no_optional_fields() -> None:
+    """Test that the converter gracefully omits CC/BCC/Date/Attachments when absent.
+
+    Builds a minimal .msg with only From, To, Subject, Body to confirm that
+    missing optional properties don't produce empty labels or broken output.
+    """
+    import struct
+    import tempfile
+    from extract_msg import OleWriter
+
+    def _utf16le(s: str) -> bytes:
+        return s.encode("utf-16-le")
+
+    # Streams with only the four required fields — no CC, BCC, Date, or attachments
+    streams = {
+        "__substg1.0_0C1F001F": _utf16le("minimal.sender@example.com"),
+        "__substg1.0_0E04001F": _utf16le("minimal.recipient@example.com"),
+        "__substg1.0_0037001F": _utf16le("Minimal Subject"),
+        "__substg1.0_1000001F": _utf16le("Minimal body text."),
+    }
+
+    # Properties blob: 8-byte reserved header + one 16-byte entry per variable-size property
+    # Stream names like "__substg1.0_0C1F001F" -> split on "_" -> ['', '', 'substg1.0', '0C1F001F']
+    props = b"\x00" * 8
+    for stream_name, data in streams.items():
+        prop_id = int(stream_name.split("_")[3][:4], 16)
+        props += struct.pack("<HHI", prop_id, 0x001F, 0) + struct.pack("<Q", len(data))
+    streams["__properties_version1.0"] = props
+
+    with tempfile.NamedTemporaryFile(suffix=".msg", delete=False) as tmp:
+        tmp_path = tmp.name
+
+    try:
+        writer = OleWriter()
+        for name, data in streams.items():
+            writer.addEntry(name, data)
+        # Recipient sub-storage needed for the brute-force accepts() check
+        writer.addEntry(
+            "__recip_version1.0_#00000000/__substg1.0_3001001F",
+            _utf16le("minimal.recipient@example.com"),
+        )
+        writer.write(tmp_path)
+
+        markitdown = MarkItDown()
+        result = markitdown.convert(tmp_path)
+        md = result.text_content
+
+        assert "**From:** minimal.sender@example.com" in md
+        assert "**To:** minimal.recipient@example.com" in md
+        assert "**Subject:** Minimal Subject" in md
+        assert "Minimal body text." in md
+
+        # Optional fields must be absent entirely
+        assert "**CC:**" not in md
+        assert "**BCC:**" not in md
+        assert "**Date Sent:**" not in md
+        assert "**Attachments:**" not in md
+    finally:
+        os.unlink(tmp_path)
+
+
 if __name__ == "__main__":
     """Runs this file's tests from the command line."""
     for test in [
@@ -455,6 +550,8 @@ if __name__ == "__main__":
         test_markitdown_exiftool,
         test_markitdown_llm_parameters,
         test_markitdown_llm,
+        test_outlook_msg_metadata,
+        test_outlook_msg_no_optional_fields,
     ]:
         print(f"Running {test.__name__}...", end="")
         test()
